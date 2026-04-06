@@ -1,0 +1,1250 @@
+URL to view log online:
+https://source.eait.uq.edu.au/viewvc/csse2310-2025-sem2/csse2310-s4882197/trunk/a4/?view=log
+
+Retrieving logs at Fri Oct 31 10:53:10 AEST 2025
+------------------------------------------------------------------------
+r1 | uqestayk@uq.edu.au | 2025-07-25 18:11:32 +1000 (Fri, 25 Jul 2025) | 1 line
+Changed paths:
+   A /play
+   A /prac
+   A /trunk
+   A /trunk/a1
+   A /trunk/a3
+   A /trunk/a4
+
+Initial repository structure
+
+
+------------------------------------------------------------------------
+r129 | s4882197@uq.edu.au | 2025-10-13 20:06:14 +1000 (Mon, 13 Oct 2025) | 2 lines
+Changed paths:
+   A /trunk/a4/makefile
+
+"add makefile for building ratsserver and ratsclient"
+
+
+Index: makefile
+ makefile |   19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+------------------------------------------------------------------------
+r130 | s4882197@uq.edu.au | 2025-10-13 23:34:04 +1000 (Mon, 13 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/makefile
+   A /trunk/a4/ratsclient.c
+   A /trunk/a4/ratsserver.c
+
+"implement ratsclient command line argument validation, update makefile to include pthreads in CFLAGS"
+
+
+Index: makefile
+ makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Index: ratsclient.c
+ ratsclient.c |   22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+Index: ratsserver.c
+ ratsserver.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+------------------------------------------------------------------------
+r131 | s4882197@uq.edu.au | 2025-10-14 13:06:52 +1000 (Tue, 14 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"implement ratsclient port validation to exit 5 with error if connection to locolhost fails"
+
+
+Index: ratsclient.c
+ ratsclient.c |   26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+------------------------------------------------------------------------
+r132 | s4882197@uq.edu.au | 2025-10-15 19:54:40 +1000 (Wed, 15 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"update ratsclient to handle 'M' and 'O' server messages, implement PlayerHand struct with print_hand() function"
+
+
+Index: ratsclient.c
+ ratsclient.c |   70 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 67 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r133 | s4882197@uq.edu.au | 2025-10-15 21:31:31 +1000 (Wed, 15 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"implement get_valid_player_card() to prompt and validate user card input, ensuring correct suit following and quit handling"
+
+
+Index: ratsclient.c
+ ratsclient.c |   80 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+
+------------------------------------------------------------------------
+r134 | s4882197@uq.edu.au | 2025-10-15 21:37:59 +1000 (Wed, 15 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor get_valid_player_card() by implementing get_suit_cards() to remove duplicate switch logic and simplify suit lookup"
+
+
+Index: ratsclient.c
+ ratsclient.c |   49 ++++++++++++++++++-------------------------------
+ 1 file changed, 18 insertions(+), 31 deletions(-)
+
+------------------------------------------------------------------------
+r135 | s4882197@uq.edu.au | 2025-10-18 12:31:08 +1000 (Sat, 18 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"fix bug in display_hand() by adding spaces between cards and refactor with display_suit_cards(0 helper function"
+
+
+Index: ratsclient.c
+ ratsclient.c |   31 +++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
+
+------------------------------------------------------------------------
+r136 | s4882197@uq.edu.au | 2025-10-18 16:44:51 +1000 (Sat, 18 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"implement parse_hand() to process server hand messages and build player hand"
+
+
+Index: ratsclient.c
+ ratsclient.c |   68 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+
+------------------------------------------------------------------------
+r137 | s4882197@uq.edu.au | 2025-10-18 17:47:17 +1000 (Sat, 18 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"fix bug with hand not being sorted through implementation of get_rank_value() and compare_ranks() helper functions"
+
+
+Index: ratsclient.c
+ ratsclient.c |   71 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 68 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r138 | s4882197@uq.edu.au | 2025-10-18 18:25:19 +1000 (Sat, 18 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"implement remove_card() to update player's hand after card played"
+
+
+Index: ratsclient.c
+ ratsclient.c |   51 +++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 49 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r139 | s4882197@uq.edu.au | 2025-10-18 21:47:10 +1000 (Sat, 18 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"implement complete game protocol handling in main() with support for H, L, P, A messages and game state tracking"
+
+
+Index: ratsclient.c
+ ratsclient.c |  103 +++++++++++++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 90 insertions(+), 13 deletions(-)
+
+------------------------------------------------------------------------
+r140 | s4882197@uq.edu.au | 2025-10-19 17:31:46 +1000 (Sun, 19 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor main() through implementation of connect_to_server() for cleaner connection handling"
+
+
+Index: ratsclient.c
+ ratsclient.c |   59 ++++++++++++++++++++++++++++++++++-------------------------
+ 1 file changed, 34 insertions(+), 25 deletions(-)
+
+------------------------------------------------------------------------
+r141 | s4882197@uq.edu.au | 2025-10-19 17:42:50 +1000 (Sun, 19 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor parse_hand() and remove_card() to use update_hand() for consistent hand management"
+
+
+Index: ratsclient.c
+ ratsclient.c |   97 +++++++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 61 insertions(+), 36 deletions(-)
+
+------------------------------------------------------------------------
+r142 | s4882197@uq.edu.au | 2025-10-19 18:06:38 +1000 (Sun, 19 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor get_valid_player_card() through implementation of is_valid_card() to improve readability and clarity of card validation"
+
+
+Index: ratsclient.c
+ ratsclient.c |  107 +++++++++++++++++------------------------------------------
+ 1 file changed, 31 insertions(+), 76 deletions(-)
+
+------------------------------------------------------------------------
+r143 | s4882197@uq.edu.au | 2025-10-19 18:33:39 +1000 (Sun, 19 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor main() through implementation of process_server_message() to improve readability and simplify server message handling"
+
+
+Index: ratsclient.c
+ ratsclient.c |  107 ++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 55 insertions(+), 52 deletions(-)
+
+------------------------------------------------------------------------
+r144 | s4882197@uq.edu.au | 2025-10-21 19:03:42 +1000 (Tue, 21 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+   M /trunk/a4/ratsserver.c
+
+"implement ratsserver command line args validation and setup main server loop with client handling threads"
+
+
+Index: ratsclient.c
+ ratsclient.c |   19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+Index: ratsserver.c
+ ratsserver.c |  206 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 204 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r145 | s4882197@uq.edu.au | 2025-10-21 19:15:18 +1000 (Tue, 21 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add printing of actual listening port using getsockname in ratsserver"
+
+
+Index: ratsserver.c
+ ratsserver.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+------------------------------------------------------------------------
+r146 | s4882197@uq.edu.au | 2025-10-22 20:06:10 +1000 (Wed, 22 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add PlayerInfo and Game structs, implement basic multi-threaded server that accepts clients, sends greetings, and reads their names and game info"
+
+
+Index: ratsserver.c
+ ratsserver.c |   92 +++++++++++++++++++++++++++++++++++------------------------
+ 1 file changed, 56 insertions(+), 36 deletions(-)
+
+------------------------------------------------------------------------
+r147 | s4882197@uq.edu.au | 2025-10-24 00:00:04 +1000 (Fri, 24 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"fix typo in stderr print statement for unexpected server disconnect"
+
+
+Index: ratsclient.c
+ ratsclient.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r148 | s4882197@uq.edu.au | 2025-10-26 19:26:15 +1000 (Sun, 26 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/makefile
+   M /trunk/a4/ratsclient.c
+   M /trunk/a4/ratsserver.c
+
+"fix bug in is_valid_card() with card validation not checking specific rank existence in hand"
+
+
+Index: makefile
+ makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Index: ratsclient.c
+ ratsclient.c |   41 +++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 4 deletions(-)
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r149 | s4882197@uq.edu.au | 2025-10-26 19:57:25 +1000 (Sun, 26 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"fix bug in process_server_message with client to print hand instead of exiting on unexpected hand update after game started"
+
+
+Index: ratsclient.c
+ ratsclient.c |   18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r150 | s4882197@uq.edu.au | 2025-10-26 20:03:22 +1000 (Sun, 26 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"fix bug in process_server_message() to correctly exit on unexpected hand updates after game starts while handling user quit (EOF)"
+
+
+Index: ratsclient.c
+ ratsclient.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r151 | s4882197@uq.edu.au | 2025-10-26 20:13:46 +1000 (Sun, 26 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"fix bug in process_server_message(0 to handle truncated P messages without crashing"
+
+
+Index: ratsclient.c
+ ratsclient.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r152 | s4882197@uq.edu.au | 2025-10-26 20:41:49 +1000 (Sun, 26 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor process_server_message() through extraction of handle_hand_update(), handle_play_card(), handle_play_accept(0 to improve clarity and separate specific message logic"
+
+
+Index: ratsclient.c
+ ratsclient.c |  179 +++++++++++++++++++++++++++++++++++------------------------
+ 1 file changed, 109 insertions(+), 70 deletions(-)
+
+------------------------------------------------------------------------
+r153 | s4882197@uq.edu.au | 2025-10-27 18:17:42 +1000 (Mon, 27 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+   M /trunk/a4/ratsserver.c
+
+"implement game creation, player grouping, greeting message handling in server startup logic"
+
+
+Index: ratsclient.c
+ ratsclient.c |   26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+Index: ratsserver.c
+ ratsserver.c |  164 +++++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 148 insertions(+), 16 deletions(-)
+
+------------------------------------------------------------------------
+r154 | s4882197@uq.edu.au | 2025-10-27 19:49:57 +1000 (Mon, 27 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/makefile
+   M /trunk/a4/ratsclient.c
+   A /trunk/a4/ratsgame.c
+   A /trunk/a4/ratsgame.h
+   M /trunk/a4/ratsserver.c
+
+"refactor ratsclient.c and ratsserver.c to add ratsgame.c and ratsgame.h for shared game logic"
+
+
+Index: makefile
+ makefile |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+Index: ratsclient.c
+ ratsclient.c |  278 -----------------------------------------------------------
+ 1 file changed, 1 insertion(+), 277 deletions(-)
+Index: ratsgame.c
+ ratsgame.c |  255 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 255 insertions(+)
+Index: ratsgame.h
+ ratsgame.h |   44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r155 | s4882197@uq.edu.au | 2025-10-28 15:39:15 +1000 (Tue, 28 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsgame.c
+   M /trunk/a4/ratsgame.h
+   M /trunk/a4/ratsserver.c
+
+"add game loop logic in game_thread(), fix client hand update issues, improve card play validation"
+
+
+Index: ratsgame.c
+ ratsgame.c |   48 ++++++++++++++++++++++++++----------------------
+ 1 file changed, 26 insertions(+), 22 deletions(-)
+Index: ratsgame.h
+ ratsgame.h |    1 +
+ 1 file changed, 1 insertion(+)
+Index: ratsserver.c
+ ratsserver.c |  209 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 205 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r156 | s4882197@uq.edu.au | 2025-10-28 23:04:40 +1000 (Tue, 28 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug in game_thread() with hand messages sent before team messages"
+
+
+Index: ratsserver.c
+ ratsserver.c |   23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+------------------------------------------------------------------------
+r157 | s4882197@uq.edu.au | 2025-10-28 23:12:48 +1000 (Tue, 28 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug with game_thread() sending garbage hands"
+
+
+Index: ratsserver.c
+ ratsserver.c |   14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r158 | s4882197@uq.edu.au | 2025-10-28 23:29:17 +1000 (Tue, 28 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug in main() where writing to disconnected clients caused SIGPIPE crash"
+
+
+Index: ratsserver.c
+ ratsserver.c |   29 +++++++++--------------------
+ 1 file changed, 9 insertions(+), 20 deletions(-)
+
+------------------------------------------------------------------------
+r159 | s4882197@uq.edu.au | 2025-10-29 00:22:51 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug in game_thread() where player positions and turn order were incorrect by sorting players alphabetically before assigning P1-P4"
+
+
+Index: ratsserver.c
+ ratsserver.c |   43 +++++++++++++++++++++++++++++--------------
+ 1 file changed, 29 insertions(+), 14 deletions(-)
+
+------------------------------------------------------------------------
+r160 | s4882197@uq.edu.au | 2025-10-29 00:41:55 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug in game_thread() with players assigned into incorrect teams"
+
+
+Index: ratsserver.c
+ ratsserver.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r161 | s4882197@uq.edu.au | 2025-10-29 00:51:14 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo in game_thread() team announcement"
+
+
+Index: ratsserver.c
+ ratsserver.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+------------------------------------------------------------------------
+r162 | s4882197@uq.edu.au | 2025-10-29 11:52:19 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug in game_thread() so "L" only sent to current player and "A" only to other clients when card played"
+
+
+Index: ratsserver.c
+ ratsserver.c |   24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+------------------------------------------------------------------------
+r163 | s4882197@uq.edu.au | 2025-10-29 11:57:19 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo with extra "L" message sent"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 --
+ 1 file changed, 2 deletions(-)
+
+------------------------------------------------------------------------
+r164 | s4882197@uq.edu.au | 2025-10-29 12:00:37 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug where last player in trick never received initial "L" prompt"
+
+
+Index: ratsserver.c
+ ratsserver.c |    3 +++
+ 1 file changed, 3 insertions(+)
+
+------------------------------------------------------------------------
+r165 | s4882197@uq.edu.au | 2025-10-29 12:07:39 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"revert back to revision 162"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+------------------------------------------------------------------------
+r166 | s4882197@uq.edu.au | 2025-10-29 12:15:49 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug with incorrect message ordering and using proper L/P%c commands based on player position"
+
+
+Index: ratsserver.c
+ ratsserver.c |   19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+------------------------------------------------------------------------
+r167 | s4882197@uq.edu.au | 2025-10-29 12:23:19 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo with extra dprintf "P" message"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 --
+ 1 file changed, 2 deletions(-)
+
+------------------------------------------------------------------------
+r168 | s4882197@uq.edu.au | 2025-10-29 12:28:00 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo with another extra dprint "P" causing duplicate play prompts to clients"
+
+
+Index: ratsserver.c
+ ratsserver.c |    3 ---
+ 1 file changed, 3 deletions(-)
+
+------------------------------------------------------------------------
+r169 | s4882197@uq.edu.au | 2025-10-29 12:36:43 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo with revert removal of dprintf "P%c" "
+
+
+Index: ratsserver.c
+ ratsserver.c |    8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r170 | s4882197@uq.edu.au | 2025-10-29 12:49:25 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug with debug message printed when trying to play invalid card"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 --
+ 1 file changed, 2 deletions(-)
+
+------------------------------------------------------------------------
+r171 | s4882197@uq.edu.au | 2025-10-29 13:27:57 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsgame.c
+   M /trunk/a4/ratsserver.c
+
+"implement get_trick_winner() for trick winner calculation and leader rotation"
+
+
+Index: ratsgame.c
+ ratsgame.c |   42 ++++++++++++++++++++----------------------
+ 1 file changed, 20 insertions(+), 22 deletions(-)
+Index: ratsserver.c
+ ratsserver.c |   54 ++++++++++++++++++++++++++++++++++++++----------------
+ 1 file changed, 38 insertions(+), 16 deletions(-)
+
+------------------------------------------------------------------------
+r172 | s4882197@uq.edu.au | 2025-10-29 13:32:51 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo in tricks loop from 3 to 13 tricks"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r173 | s4882197@uq.edu.au | 2025-10-29 14:17:11 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"implement SIGHUP handling to print server statistics to stderr"
+
+
+Index: ratsserver.c
+ ratsserver.c |   81 ++++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 75 insertions(+), 6 deletions(-)
+
+------------------------------------------------------------------------
+r174 | s4882197@uq.edu.au | 2025-10-29 14:22:32 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add missing 'num games completed' statistic to SIGHUP output"
+
+
+Index: ratsserver.c
+ ratsserver.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+------------------------------------------------------------------------
+r175 | s4882197@uq.edu.au | 2025-10-29 14:29:50 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug to correctly increment playersConnected and totalPlayers on new client, decrement playersConnect on client disconnect"
+
+
+Index: ratsserver.c
+ ratsserver.c |   21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+------------------------------------------------------------------------
+r176 | s4882197@uq.edu.au | 2025-10-29 14:37:14 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug with correcting playersConnect by incrementing on accept in process_connections"
+
+
+Index: ratsserver.c
+ ratsserver.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
+
+------------------------------------------------------------------------
+r177 | s4882197@uq.edu.au | 2025-10-29 14:41:10 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo with if (!playerName) in client_thread"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r178 | s4882197@uq.edu.au | 2025-10-29 14:54:29 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug to increment playersConnected/totalPlayers only once per connection and decrement reliably on disconnect"
+
+
+Index: ratsserver.c
+ ratsserver.c |    8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+------------------------------------------------------------------------
+r179 | s4882197@uq.edu.au | 2025-10-29 15:12:38 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug with incorrect player connection stats and game termination tracking when players disconnect early"
+
+
+Index: ratsserver.c
+ ratsserver.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r180 | s4882197@uq.edu.au | 2025-10-29 18:25:16 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"implement client connection limiting using semaphore to block excess clients until slot available"
+
+
+Index: ratsserver.c
+ ratsserver.c |   43 +++++++++++++++++++++++++++++++++----------
+ 1 file changed, 33 insertions(+), 10 deletions(-)
+
+------------------------------------------------------------------------
+r181 | s4882197@uq.edu.au | 2025-10-29 18:39:58 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor ratsclient to replace magic numbers with named constants for clarity"
+
+
+Index: ratsclient.c
+ ratsclient.c |   13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+------------------------------------------------------------------------
+r182 | s4882197@uq.edu.au | 2025-10-29 18:56:42 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor process_server_message() through implementation of handle_info_message() and exit_if_game_started() for improved readability and maintainability"
+
+
+Index: ratsclient.c
+ ratsclient.c |   36 +++++++++++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
+
+------------------------------------------------------------------------
+r183 | s4882197@uq.edu.au | 2025-10-29 21:01:25 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+   M /trunk/a4/ratsserver.c
+
+"refactor ratsserver to replace magic numbers with named constants for clarity"
+
+
+Index: ratsclient.c
+ ratsclient.c |    7 -------
+ 1 file changed, 7 deletions(-)
+Index: ratsserver.c
+ ratsserver.c |   89 +++++++++++++++++++++++++++++++++--------------------------
+ 1 file changed, 50 insertions(+), 39 deletions(-)
+
+------------------------------------------------------------------------
+r184 | s4882197@uq.edu.au | 2025-10-29 21:27:56 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor ratsserver.c to replace more magic numbers with named constants for clarity and maintainability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   36 ++++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
+
+------------------------------------------------------------------------
+r185 | s4882197@uq.edu.au | 2025-10-29 23:04:54 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor open_listen() through implementation of handle_listen_error(0 for clearner errror handling and resource cleanup on listen failures"
+
+
+Index: ratsserver.c
+ ratsserver.c |   74 +++++++++++++++++++++++++++++++++++++----------------------
+ 1 file changed, 47 insertions(+), 27 deletions(-)
+
+------------------------------------------------------------------------
+r186 | s4882197@uq.edu.au | 2025-10-29 23:22:09 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor client_thread(0 through implementation of handle_player_disconnect() and add_player_to_game() for improved readability and code reuse"
+
+
+Index: ratsserver.c
+ ratsserver.c |   78 ++++++++++++++++++++++++-----------------------------------
+ 1 file changed, 32 insertions(+), 46 deletions(-)
+
+------------------------------------------------------------------------
+r187 | s4882197@uq.edu.au | 2025-10-29 23:37:49 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor main() through implementation of print_usage_and_exit() and start_sighup_thread() for cleaner, more readable initialisation"
+
+
+Index: ratsserver.c
+ ratsserver.c |   39 ++++++++++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
+
+------------------------------------------------------------------------
+r188 | s4882197@uq.edu.au | 2025-10-29 23:43:23 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug in start_sighup_thread() with SIGHUP thread receiving wrong pointer type by correctly passing ServerStats* to pthread_create"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r189 | s4882197@uq.edu.au | 2025-10-29 23:45:33 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug in start_sighup_thread() with passing SIGHUP thread argument by removing unnecessary address operator"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r190 | s4882197@uq.edu.au | 2025-10-29 23:57:02 +1000 (Wed, 29 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor main() through implementation of parse_args() for cleaner argument handling and validation"
+
+
+Index: ratsserver.c
+ ratsserver.c |   56 ++++++++++++++++++++++++++++++--------------------------
+ 1 file changed, 30 insertions(+), 26 deletions(-)
+
+------------------------------------------------------------------------
+r191 | s4882197@uq.edu.au | 2025-10-30 17:41:43 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread(0 through implementation of sort_players_alphabetiacl() for improved readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   38 +++++++++++++++++++++-----------------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
+
+------------------------------------------------------------------------
+r192 | s4882197@uq.edu.au | 2025-10-30 18:02:38 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of distribute_cards() for improved clarity and reduced duplication"
+
+
+Index: ratsserver.c
+ ratsserver.c |   89 ++++++++++++++++++++++++-----------------------------------
+ 1 file changed, 37 insertions(+), 52 deletions(-)
+
+------------------------------------------------------------------------
+r193 | s4882197@uq.edu.au | 2025-10-30 18:13:06 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+   M /trunk/a4/ratsserver.c
+
+"fix typo in ratsclient.c with fflush stderr before fprintf"
+
+
+Index: ratsclient.c
+ ratsclient.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r194 | s4882197@uq.edu.au | 2025-10-30 18:23:17 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of announce_game_start(0 and send_hands_players() for improved readability and separation of responsibilities"
+
+
+Index: ratsserver.c
+ ratsserver.c |   36 +++++++++++++++++++++++-------------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
+
+------------------------------------------------------------------------
+r195 | s4882197@uq.edu.au | 2025-10-30 18:30:55 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of parse_all_hands() for clearner hand initialisation"
+
+
+Index: ratsserver.c
+ ratsserver.c |   26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+------------------------------------------------------------------------
+r196 | s4882197@uq.edu.au | 2025-10-30 18:44:49 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of init_game_players() for cleaner player initialization and setup"
+
+
+Index: ratsserver.c
+ ratsserver.c |   35 ++++++++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
+
+------------------------------------------------------------------------
+r197 | s4882197@uq.edu.au | 2025-10-30 19:21:32 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of early_game_termination() for handling early player disconnects and cleaning up resources consistently"
+
+
+Index: ratsserver.c
+ ratsserver.c |   48 +++++++++++++++++++++++++++++-------------------
+ 1 file changed, 29 insertions(+), 19 deletions(-)
+
+------------------------------------------------------------------------
+r198 | s4882197@uq.edu.au | 2025-10-30 19:23:22 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix typo in early_game_termination() with start loop index"
+
+
+Index: ratsserver.c
+ ratsserver.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r199 | s4882197@uq.edu.au | 2025-10-30 19:56:33 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of get_card_or_disconnect() for handling player card input and disconnection detection"
+
+
+Index: ratsserver.c
+ ratsserver.c |   46 +++++++++++++++++++++++++++++++---------------
+ 1 file changed, 31 insertions(+), 15 deletions(-)
+
+------------------------------------------------------------------------
+r200 | s4882197@uq.edu.au | 2025-10-30 20:16:49 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of process_played_card() for cleaner card handling, acknowledgement, and broadcast to other players"
+
+
+Index: ratsserver.c
+ ratsserver.c |   39 ++++++++++++++++++++++++---------------
+ 1 file changed, 24 insertions(+), 15 deletions(-)
+
+------------------------------------------------------------------------
+r201 | s4882197@uq.edu.au | 2025-10-30 20:32:15 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactpr game_thread() through implementation of update_trick_results() for handling end-of-trick winner announcement and server statistics update"
+
+
+Index: ratsserver.c
+ ratsserver.c |   36 ++++++++++++++++++++++--------------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
+
+------------------------------------------------------------------------
+r202 | s4882197@uq.edu.au | 2025-10-30 20:47:16 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of conclude_game() for cleaner and more maintainable end-of-game handling"
+
+
+Index: ratsserver.c
+ ratsserver.c |   70 +++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 37 insertions(+), 33 deletions(-)
+
+------------------------------------------------------------------------
+r203 | s4882197@uq.edu.au | 2025-10-30 21:01:26 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of play_turn() for clearer card handling per player and consistent disconnection / validation logic"
+
+
+Index: ratsserver.c
+ ratsserver.c |   55 ++++++++++++++++++++++++++++++++-----------------------
+ 1 file changed, 32 insertions(+), 23 deletions(-)
+
+------------------------------------------------------------------------
+r204 | s4882197@uq.edu.au | 2025-10-30 21:14:50 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"fix bug with passing leadingSuit pointer to get_card_or_disconnect() causing segfault"
+
+
+Index: ratsserver.c
+ ratsserver.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+------------------------------------------------------------------------
+r205 | s4882197@uq.edu.au | 2025-10-30 21:24:54 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"revert back to revision 202"
+
+
+Index: ratsserver.c
+ ratsserver.c |   55 +++++++++++++++++++++++--------------------------------
+ 1 file changed, 23 insertions(+), 32 deletions(-)
+
+------------------------------------------------------------------------
+r206 | s4882197@uq.edu.au | 2025-10-30 21:36:55 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of play_game_loop() for cleaner game loop logic and improved readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |  100 +++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 53 insertions(+), 47 deletions(-)
+
+------------------------------------------------------------------------
+r207 | s4882197@uq.edu.au | 2025-10-30 21:48:11 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"refactor game_thread() through implementation of setup_game() for cleaner initialisation and improved readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   89 +++++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 48 insertions(+), 41 deletions(-)
+
+------------------------------------------------------------------------
+r208 | s4882197@uq.edu.au | 2025-10-30 23:24:08 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor connect_to_server() through implementation of handle_connect_failure() for cleaner error handling"
+
+
+Index: ratsclient.c
+ ratsclient.c |   30 ++++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+------------------------------------------------------------------------
+r209 | s4882197@uq.edu.au | 2025-10-30 23:33:49 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"refactor ratsclient.c through implementation of handle_unexpected_error() for consistent handling of unexpected communication errors"
+
+
+Index: ratsclient.c
+ ratsclient.c |   34 +++++++++++++++++-----------------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
+
+------------------------------------------------------------------------
+r210 | s4882197@uq.edu.au | 2025-10-30 23:47:09 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"add docstrings for handle_unexpected_error() and get_valid_player_card() for improved code documentation and readability"
+
+
+Index: ratsclient.c
+ ratsclient.c |   22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+------------------------------------------------------------------------
+r211 | s4882197@uq.edu.au | 2025-10-30 23:59:15 +1000 (Thu, 30 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"add docstrings for handle_connect_failure(), connect_to_server(), handle_hand_update() for improved code documentation and readability"
+
+
+Index: ratsclient.c
+ ratsclient.c |   26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+------------------------------------------------------------------------
+r212 | s4882197@uq.edu.au | 2025-10-31 00:10:12 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"add docstrings for handle_play_card(), handle_play_accept(), handle_info_message(), exit_if_game_started() for improved code documentation and readability"
+
+
+Index: ratsclient.c
+ ratsclient.c |   34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+------------------------------------------------------------------------
+r213 | s4882197@uq.edu.au | 2025-10-31 00:22:38 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+
+"add docstrings to all functions in ratsserver.c for improved code documentation and readability"
+
+
+Index: ratsclient.c
+ ratsclient.c |   25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+------------------------------------------------------------------------
+r214 | s4882197@uq.edu.au | 2025-10-31 00:35:45 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsgame.c
+   M /trunk/a4/ratsgame.h
+
+"add docstrings for display_suit_cards(), display_hand(), get_suit_cards() for improved code documentation and readability"
+
+
+Index: ratsgame.c
+ ratsgame.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Index: ratsgame.h
+ ratsgame.h |   33 +++++++++++++++++++++++++++++----
+ 1 file changed, 29 insertions(+), 4 deletions(-)
+
+------------------------------------------------------------------------
+r215 | s4882197@uq.edu.au | 2025-10-31 00:45:23 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsgame.c
+   M /trunk/a4/ratsgame.h
+
+"add docstrings for free_hand(), get_rank_value(), compare_ranks() for improved code documentation and readability"
+
+
+Index: ratsgame.c
+ ratsgame.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+Index: ratsgame.h
+ ratsgame.h |   31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r216 | s4882197@uq.edu.au | 2025-10-31 00:59:28 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+   M /trunk/a4/ratsgame.h
+
+"add docstrings to all functions in ratsgame.c/h for improved code documentation and readability"
+
+
+Index: ratsclient.c
+ ratsclient.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+Index: ratsgame.h
+ ratsgame.h |   62 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 57 insertions(+), 5 deletions(-)
+
+------------------------------------------------------------------------
+r217 | s4882197@uq.edu.au | 2025-10-31 01:21:57 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add comments to ratsserver.c structs fo clarity and documentation of their fields and purpose"
+
+
+Index: ratsserver.c
+ ratsserver.c |   63 ++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 33 insertions(+), 30 deletions(-)
+
+------------------------------------------------------------------------
+r218 | s4882197@uq.edu.au | 2025-10-31 01:41:27 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add docstrings for block_sigpipe_sighup(), sighup_thread(), init_server(), find_pending_game() for improved code documentation and readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
+
+------------------------------------------------------------------------
+r219 | s4882197@uq.edu.au | 2025-10-31 01:59:22 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add docstrings for add_pending_game(), remove_pending_game(), get_trick_winner(), sort_players_alphabetical(), distribute_cards() for improved code documentation and readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+------------------------------------------------------------------------
+r220 | s4882197@uq.edu.au | 2025-10-31 09:45:16 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add docstrings for announce_game_start(), parse_all_hands(), send_hands_players(), init_game_players(), early_game_termination() for improved code documentation and readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   47 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+
+------------------------------------------------------------------------
+r221 | s4882197@uq.edu.au | 2025-10-31 10:02:40 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add docstrings for get_card_or_disconnect(), process_played_card(), update_trick_results(), conclude_game(), setup_game() for improved code documentation and readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   63 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 60 insertions(+), 3 deletions(-)
+
+------------------------------------------------------------------------
+r222 | s4882197@uq.edu.au | 2025-10-31 10:19:03 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsclient.c
+   M /trunk/a4/ratsgame.h
+   M /trunk/a4/ratsserver.c
+
+"add docstrings for play_game_loop(), game_thread(), is_valid_connection_limit(), handle_listen_error(), open_listen(), handle_player_disconnect() for improved code documentation and readability"
+
+
+Index: ratsclient.c
+ ratsclient.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+Index: ratsgame.h
+ ratsgame.h |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+Index: ratsserver.c
+ ratsserver.c |   94 +++++++++++++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 73 insertions(+), 21 deletions(-)
+
+------------------------------------------------------------------------
+r223 | s4882197@uq.edu.au | 2025-10-31 10:32:43 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add docstrings for add_player_to_game(), client_thread(), process_connections(), print_usage_and_exit() for improved code documentation and readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   39 ++++++++++++++++++++++++++++++++-------
+ 1 file changed, 32 insertions(+), 7 deletions(-)
+
+------------------------------------------------------------------------
+r224 | s4882197@uq.edu.au | 2025-10-31 10:49:14 +1000 (Fri, 31 Oct 2025) | 2 lines
+Changed paths:
+   M /trunk/a4/ratsserver.c
+
+"add docstrings to all functions in ratsserver.c for improved code documentation and readability"
+
+
+Index: ratsserver.c
+ ratsserver.c |   27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+------------------------------------------------------------------------
